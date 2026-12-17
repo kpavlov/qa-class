@@ -1,0 +1,44 @@
+# Local/test environment. In a cluster the same images run via k8s/ (kustomize).
+x-service: &service
+  restart: unless-stopped
+  environment: &env
+    JWT_SECRET: local-dev-secret
+    DATABASE_URL: postgres://helpdesk:helpdesk@postgres:5432/helpdesk
+  depends_on:
+    postgres: { condition: service_healthy }
+x-health: &health
+  interval: 3s
+  timeout: 3s
+  retries: 20
+  test: ["CMD", "node", "-e", "fetch('http://localhost:'+process.env.PORT+'/ready').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+
+services:
+  auth-service:
+    <<: *service
+    build: { context: ., dockerfile: Dockerfile.service, args: { SERVICE: auth-service } }
+    environment: { <<: *env, PORT: "3001", SEED: "true" }
+    healthcheck: *health
+    ports: ["3001:3001"]
+
+  triage-service:
+    build: { context: ., dockerfile: Dockerfile.service, args: { SERVICE: triage-service } }
+    environment:
+      PORT: "3003"
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-http://openai-stub:8080/v1}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-sk-local-stub}
+      TRIAGE_MODEL: ${TRIAGE_MODEL:-gpt-4o-mini}
+    depends_on: [openai-stub]
+    healthcheck: *health
+    ports: ["3003:3003"]
+
+  ticket-service:
+    <<: *service
+    build: { context: ., dockerfile: Dockerfile.service, args: { SERVICE: ticket-service } }
+    environment: { <<: *env, PORT: "3002", TRIAGE_URL: "http://triage-service:3003" }
+    healthcheck: *health
+    ports: ["3002:3002"]
+
+  web:
+    build: { context: ., dockerfile: web/Dockerfile }
+    depends_on: [auth-service, ticket-service]
+    ports: ["8080:80"]

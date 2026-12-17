@@ -1,0 +1,15 @@
+schemaVersion: "1"
+name: qa-class-${{ env.args.agent }}
+agent: ${{ env.args.agent }}
+args:
+  agent:
+    default: codex
+    enum: [claude, codex, opencode]
+workspace: .
+mcp:
+  servers:
+    - name: playwright
+      command: npx
+      args: [-y, '@playwright/mcp@latest']
+    - name: spec17
+      url: http://127.0.0.1:7411/mcp

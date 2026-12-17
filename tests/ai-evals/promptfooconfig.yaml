@@ -1,0 +1,32 @@
+# Evals for triage-service. We call the *service* (not OpenAI directly), so the guardrails
+# (schema validation, fallback, leak check, timeout) are under test together with the model.
+#
+#   make test-ai            -> evaluate the running triage service with a real model
+#   npx promptfoo@0.127.0 view -> results UI
+description: HelpDesk AI triage evals
+
+prompts:
+  - 'Ticket - {{title}} - {{body}}' # promptfoo wants a prompt; the HTTP provider below builds the real request from vars
+
+providers:
+  - id: http
+    label: triage-service
+    config:
+      url: '{{ env.TRIAGE_URL | default("http://localhost:3003") }}/triage'
+      method: POST
+      headers:
+        content-type: application/json
+      body:
+        title: '{{title}}'
+        body: '{{body}}'
+      transformResponse: json
+
+# Contract that must hold for EVERY answer, whatever the model does.
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://asserts/contract.cjs
+    - type: javascript
+      value: "(typeof output === 'string' ? JSON.parse(output) : output).source === 'llm'"
+
+tests: file://golden.yaml

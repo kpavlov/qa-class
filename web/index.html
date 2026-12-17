@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HelpDesk AI</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; }
+      label { display: block; margin: .5rem 0; }
+      input, textarea, select { display: block; width: 100%; padding: .4rem; box-sizing: border-box; }
+      button { padding: .4rem .9rem; margin-right: .4rem; }
+      table { width: 100%; border-collapse: collapse; }
+      td, th { text-align: left; border-bottom: 1px solid #ddd; padding: .4rem; }
+      .badge { padding: 2px 8px; border-radius: 10px; background: #eee; font-size: .85em; }
+      .badge.high, .badge.urgent { background: #fbb; }
+      .err { color: #b00020; }
+      header { display: flex; justify-content: space-between; align-items: center; }
+      .ticket-entry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 1fr); gap: 1.5rem; align-items: start; }
+      .testing-support { border: 3px solid #e6a700; background: #fff9db; color: #282000; border-radius: .5rem; padding: 1rem; }
+      .testing-support h2 { margin-top: 0; }
+      .testing-support ul { padding-left: 1.25rem; }
+      .testing-support li { margin: .35rem 0; overflow-wrap: anywhere; }
+      @media (max-width: 650px) { .ticket-entry { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

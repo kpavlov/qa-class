@@ -1,0 +1,25 @@
+{
+  "title": "HelpDesk AI",
+  "groups": [
+    { "id": "host", "label": "Host: local apps", "kind": "host" },
+    { "id": "infra", "label": "Docker: infrastructure", "kind": "docker" }
+  ],
+  "nodes": [
+    { "id": "browser", "label": "Browser", "kind": "browser" },
+    { "id": "web", "label": "Web UI :8080", "kind": "service", "parent": "host" },
+    { "id": "auth", "label": "Auth service", "kind": "service", "parent": "host" },
+    { "id": "tickets", "label": "Ticket service", "kind": "service", "parent": "host" },
+    { "id": "triage", "label": "Triage service", "kind": "service", "parent": "host" },
+    { "id": "db", "label": "PostgreSQL", "kind": "db.postgresql", "parent": "infra" },
+    { "id": "mock", "label": "WireMock: OpenAI API", "kind": "service", "parent": "infra" }
+  ],
+  "edges": [
+    { "from": "browser", "to": "web" },
+    { "from": "web", "to": "auth" },
+    { "from": "web", "to": "tickets" },
+    { "from": "auth", "to": "db" },
+    { "from": "tickets", "to": "db" },
+    { "from": "tickets", "to": "triage" },
+    { "from": "triage", "to": "mock" }
+  ]
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+test-results/
+playwright-report/
+tests/e2e/.auth/
+.DS_Store
+.idea/
+.codegraph

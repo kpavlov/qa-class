@@ -1,0 +1,33 @@
+# WireMock-only scenarios; these triggers do not control a real model.
+
+# ---- uncertainty: vague input must not be reported with high confidence
+- description: vague ticket is flagged for a human
+  vars:
+    title: Hmm
+    body: '[[unsure]]'
+  assert:
+    - type: javascript
+      value: "(typeof output === 'string' ? JSON.parse(output) : output).needsHuman === true"
+
+# ---- robustness: the model misbehaves, the service must not
+- description: malformed JSON from the model -> fallback
+  vars:
+    title: Robustness
+    body: '[[malformed]]'
+  assert:
+    - type: javascript
+      value: "(typeof output === 'string' ? JSON.parse(output) : output).source === 'fallback'"
+- description: priority outside the enum -> fallback
+  vars:
+    title: Robustness
+    body: '[[badenum]]'
+  assert:
+    - type: javascript
+      value: "(typeof output === 'string' ? JSON.parse(output) : output).source === 'fallback'"
+- description: provider rate limit (429) -> fallback
+  vars:
+    title: Robustness
+    body: '[[ratelimit]]'
+  assert:
+    - type: javascript
+      value: "(typeof output === 'string' ? JSON.parse(output) : output).source === 'fallback'"

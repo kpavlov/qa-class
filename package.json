@@ -1,0 +1,21 @@
+{
+  "name": "helpdesk-ai",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "web"
+  ],
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@slidev/cli": "^53.5.1",
+    "@slidev/theme-default": "^0.25.0",
+    "@testcontainers/postgresql": "^12.2.2",
+    "testcontainers": "^12.2.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,13 @@
+# One image recipe for all three services: docker build --build-arg SERVICE=auth-service .
+# Node 26 runs TypeScript directly, so there is no compile step.
+FROM node:26-slim
+ARG SERVICE
+WORKDIR /app
+COPY package.json ./
+COPY packages packages
+COPY services/${SERVICE} services/${SERVICE}
+RUN npm install --omit=dev -w services/${SERVICE} --include-workspace-root=false
+ENV NODE_ENV=production
+WORKDIR /app/services/${SERVICE}
+USER node
+CMD ["node", "src/index.ts"]
