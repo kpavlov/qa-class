@@ -177,11 +177,29 @@ Playwright automates a browser: it clicks, fills forms, reads pages and checks r
 
 ```mermaid
 flowchart LR
-  Agent["Claude / Codex CLI<br/>in sandbox"] -->|"MCP gateway"| MCP["Playwright MCP<br/>on host"]
+  Internet@{ shape: cloud, label: "Internet<br/>AI provider" }
+  subgraph Sandbox[Docker Sandbox]
+    Agent["Claude / Codex CLI"]
+  end
+  subgraph SUT["System under test: HelpDesk AI"]
+    Web[Web UI] --> Services[Services]
+  end
+  Agent <--> Internet
+  Agent -->|"MCP gateway"| MCP["Playwright MCP<br/>on host"]
   Tests["Playwright tests<br/>on host"] --> PW[Playwright]
   MCP --> PW
   PW --> Browser["Browser<br/>on host"]
-  Browser --> SUT["HelpDesk AI<br/>system under test"]
+  Browser --> Web
+  classDef external fill:#fff5d6,stroke:#b68a18,color:#0f1419
+  classDef tool fill:#f0f3f6,stroke:#768291,color:#0f1419
+  classDef app fill:#dce7f5,stroke:#1352a1,color:#0f1419
+  classDef agent fill:#eaf1fa,stroke:#1352a1,color:#0f1419
+  class Internet external
+  class MCP,Tests,PW,Browser tool
+  class Web,Services app
+  class Agent agent
+  style Sandbox fill:#f5f8fc,stroke:#1352a1,stroke-dasharray: 5 5
+  style SUT fill:#f5f8fc,stroke:#1352a1
 ```
 
 - **Exploration:** the agent uses Playwright MCP to control a visible browser.

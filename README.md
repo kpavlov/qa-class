@@ -2,10 +2,16 @@
 
 A practice project for exploring a web application with an AI agent, writing Playwright tests, mocking an LLM API, and evaluating a real model. The two-hour class uses a support-ticket application with a React UI, three services, PostgreSQL, and an AI triage service.
 
-```text
-browser → web UI :8080 → auth service :3001 → PostgreSQL :5433
-                       → ticket service :3002 → PostgreSQL
-                                              → triage service :3003 → WireMock :8089 / OpenAI API
+```mermaid
+flowchart LR
+    Browser --> Web["Web UI :8080"]
+    Web --> Auth["Auth service :3001"]
+    Web --> Tickets["Ticket service :3002"]
+    Auth --> DB[("PostgreSQL :5433")]
+    Tickets --> DB
+    Tickets --> Triage["Triage service :3003"]
+    Triage --> WireMock["WireMock :8089"]
+    Triage --> OpenAI["OpenAI API"]
 ```
 
 ## Prerequisites
