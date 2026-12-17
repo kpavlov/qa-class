@@ -497,13 +497,14 @@ flowchart LR
 On the host, from the repository root:
 
 ```sh
-cp .env.example .env
-# Edit .env and set OPENAI_API_KEY
+cp .openai.env.example .openai.env
+# Edit .openai.env and set OPENAI_API_KEY
 make start-triage
 ```
 
-- Keep `make start-triage` running. It reads `.env` and listens on port 3003.
-- API calls may incur charges. Keep your key in `.env`, which Git ignores.
+- Keep `make start-triage` running. It reads `.openai.env` and listens on port 3003.
+- Only `make start-triage` and `make test-ai` read `.openai.env`; `make start` and `make up` keep using the mock.
+- API calls may incur charges. Keep your key in `.openai.env`, which Git ignores.
 
 ---
 
@@ -581,8 +582,26 @@ Ask learners to share one result from their evaluation and what they would impro
 
 ---
 
+# Resources
+
+**Articles**
+
+- [From Apollo to AI agents: A short history of requirements traceability](https://kpavlov.me/blog/requirement-tracing/)
+- [Higher-Order Attacks on AI Code Agents](https://kpavlov.me/blog/agent-higher-order-attacks/)
+- [LLM evaluation testing with promptfoo: a practical guide](https://kpavlov.me/blog/llm-evaluation-testing-with-promptfoo-a-practical-guide/)
+
+**Tools**
+
+[Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) · [Playwright](https://playwright.dev/) · [spec17](https://spec17.dev) · [WireMock](https://wiremock.org/) · [Promptfoo](https://promptfoo.dev/)
+
+[Mokksy](https://mokksy.dev) · [MockServer](https://www.mock-server.com/) · [llm-mock](https://llm-mock.dev/) · [mockllm](https://github.com/Daviey/mockllm) · [Topolore](https://kpavlov.github.io/topolore/)
+
+---
+
 # Questions & answers
 
 Thank you for joining!
 
-Explore the project and exercises at [github.com/kpavlov/qa-class](https://github.com/kpavlov/qa-class).
+Explore the project, slides and exercises at [github.com/kpavlov/qa-class](https://github.com/kpavlov/qa-class).
+
+<img src="/repo-qr.svg" alt="QR code for the class repository" style="width: 190px; height: 190px; margin-top: 20px" />

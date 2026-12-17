@@ -12,11 +12,11 @@ up:            ## build and start everything, wait until healthy
 	$(SERVICES_COMPOSE) restart web   # nginx resolves upstreams once at start; rebuilt services get new IPs
 	@echo "UI: http://localhost:8080   login: customer1@example.com / password123 (agent@example.com for agent)"
 start-triage:  ## run only triage locally; Ctrl-C stops it
-	node --env-file-if-exists=.env "$$(command -v npm)" run start --workspace triage-service
+	node --env-file-if-exists=.openai.env "$$(command -v npm)" run start --workspace triage-service
 
 start:         ## run apps locally with reload; infrastructure stays running
 	$(COMPOSE) up -d --wait
-	node --env-file-if-exists=.env scripts/start.mjs
+	node scripts/start.mjs
 
 down:
 	$(SERVICES_COMPOSE) down
@@ -37,7 +37,7 @@ test-e2e:      ## browser tests against http://localhost:8080
 	npx playwright test -c tests/e2e
 
 test-ai:       ## promptfoo evals against triage-service on :3003
-	node --env-file-if-exists=.env "$$(command -v npx)" --yes promptfoo@0.127.0 eval -c tests/ai-evals/promptfooconfig.yaml --no-cache
+	node --env-file-if-exists=.openai.env "$$(command -v npx)" --yes promptfoo@0.127.0 eval -c tests/ai-evals/promptfooconfig.yaml --no-cache
 
 .PHONY: claude codex opencode
 agent_prompt = $(wordlist 2,$(words $(MAKECMDGOALS)),$(MAKECMDGOALS))
