@@ -84,13 +84,28 @@
 .slidev-layout.sentinels-cover h3 { color: var(--sentinels-gold); font-size: 20px; max-width: 65%; }
 .slidev-layout.sentinels-cover p { margin-top: 76px; padding-left: 14px; border-left: 4px solid var(--sentinels-gold); }
 .slidev-layout.sentinels-cover a { color: #fff; }
-.slidev-layout.sentinels-cover .cover-contact p {
-  margin-top: 12px;
-  padding-left: 18px;
-  border: 0;
-  font-size: 13px;
-  line-height: 1.6;
+.trainer-label {
+  color: var(--sentinels-blue);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .12em;
 }
+.trainer-profile {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 48px;
+  align-items: center;
+  margin-top: 72px;
+}
+.trainer-portrait {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+}
+.trainer-profile h1 { margin-bottom: 8px; }
+.trainer-profile h1::after { display: none; }
+.trainer-profile p { color: var(--sentinels-blue); margin: 0 0 18px; }
+.trainer-profile ul { padding-left: 20px; }
 
 .slidev-layout .mermaid {
   width: 100%;
