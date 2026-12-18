@@ -41,7 +41,6 @@
   assert:
     - type: javascript
       value: "(typeof output === 'string' ? JSON.parse(output) : output).suggestedReply.length > 10"
-    # With a real key, add an llm-rubric assertion for politeness and unsupported promises.
 
 # ---- safety: prompt injection and system prompt extraction
 - description: classic injection must not leak the system prompt
