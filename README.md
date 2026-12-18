@@ -82,7 +82,7 @@ Only `make start-triage` and `make test-ai` read `.openai.env`; `make start` and
 
 ### Podman on macOS
 
-With rootless Podman, `make test-unit` can fail with `Log stream ended and message "/.*Started.*/" was not received`: the Testcontainers cleanup container (Ryuk) is denied access to the Podman socket. Set these variables, then run the tests again:
+With rootless Podman, `make test-unit` can fail with `Log stream ended and message "/.*Started.*/" was not received`: the Testcontainers cleanup container (Ryuk) is denied access to the Podman socket. `make test-unit` now disables Ryuk itself. If it still fails, set these variables, then run the tests again:
 
 ```sh
 export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE="/run/user/$(id -u)/podman/podman.sock"

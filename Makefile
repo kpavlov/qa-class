@@ -28,7 +28,7 @@ logs:
 	$(SERVICES_COMPOSE) logs -f
 
 test-unit:     ## one service in isolation (Testcontainers: needs a container runtime)
-	npx vitest run services
+	TESTCONTAINERS_RYUK_DISABLED=true npx vitest run services # Ryuk fails on rootless Podman; tests stop their own containers
 
 test-api:      ## API tests against the running compose environment
 	npx vitest run tests/api
