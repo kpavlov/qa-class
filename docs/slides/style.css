@@ -43,7 +43,7 @@
 .slidev-layout th { background: #dce7f5; color: var(--sentinels-blue); }
 .slidev-layout .slidev-code { font-size: 15px; }
 .slidev-layout::after {
-  content: 'The Sentinels · Cohort 01';
+  content: 'The Sentinels · Cohort 43';
   position: absolute;
   bottom: 20px;
   left: 62px;

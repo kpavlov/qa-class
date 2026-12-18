@@ -19,11 +19,9 @@ workspace: .
 
 mcp:
   servers:
-    # - name: playwright
-    #   command: npx
-    #   args: [-y, '@playwright/mcp@latest']
-    - name: spec17
-      url: http://127.0.0.1:7411/mcp
+    ## Uncomment this to connect to spec17 running on host. spec17 must be started before running the sandbox.
+    # - name: spec17
+    #   url: http://127.0.0.1:7411/mcp
 
 kits:
   ## https://hub.docker.com/r/sbx/playwright

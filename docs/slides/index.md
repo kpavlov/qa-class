@@ -8,7 +8,7 @@ fonts:
   mono: monospace
 ---
 
-<div class="cover-label">THE SENTINELS · COHORT 01 · SCHOLARSHIP</div>
+<div class="cover-label">THE SENTINELS · COHORT 43 · SCHOLARSHIP</div>
 
 # AI-assisted testing
 
@@ -168,10 +168,22 @@ Video: [Can Claude Code Ship a Java Feature in a Locked-Down Sandbox?](https://w
 
 - Run Codex, Claude Code or OpenCode in an isolated environment.
 - Share the project workspace so the agent can read and edit tests.
-- Connect host tools via MCP (Model Context Protocol), a standard interface for giving AI agents access to tools.
+- Connect host tools via MCP (Model Context Protocol), a standard interface for giving AI agents access to tools and skills.
 
-The agent and its headless browser run inside the sandbox. The application runs on your computer (the host).
+In this demo, the agent and its headless browser run inside the sandbox. The application runs on your computer (the host).
 
+
+---
+
+# MicroVM isolation
+
+<img src="/microvm.svg" width="856" alt="The agent controls a private filesystem and Docker Engine. The workspace mount, optional skills mount and forwarded SSH socket connect the VM to the host." />
+
+[docs.docker.com/sandboxes/security/](https://docs.docker.com/sandboxes/security/)
+
+<!--
+Point out the three connections crossing the VM boundary. Docker forwards the SSH agent socket when SSH_AUTH_SOCK is set on the host. The agent can request signatures while the private keys stay on the host.
+-->
 
 ---
 
@@ -327,6 +339,16 @@ brew install kpavlov/spec17/spec17
 spec17 --version
 spec17
 ```
+
+Uncomment in the `sbxenv.yaml`:
+
+```yml
+mcp:
+  servers:
+    - name: spec17
+      url: http://127.0.0.1:7411/mcp
+```
+
 
 Run it from the project directory on your host and keep it open. Exit the agent and run `make codex` again to connect it to spec17.
 
@@ -664,6 +686,30 @@ If the model returns urgent, discuss whether the stricter expectation is justifi
 
 ---
 
+# We isolated the agent. Are we safe?
+
+<table>
+  <thead>
+    <tr><th>Risk in this lab</th><th>How to reduce it</th></tr>
+  </thead>
+  <tbody>
+    <tr v-click>
+      <td><strong>Host hot reload.</strong> When the agent edits a service, <code>make start</code> can run the changed code with your host permissions.</td>
+      <td>Run the app and hot reload inside the sandbox. Review changes before running them on the host.</td>
+    </tr>
+    <tr v-click>
+      <td><strong>Exposed API key.</strong> The agent can read <code>.openai.env</code> in the shared workspace even though Git ignores it.</td>
+      <td>Keep the key outside the shared workspace. Give only the triage service access to it.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!--
+Ask what happens on the host when the agent saves a file. Then reveal the API key risk and ask what .gitignore protects.
+-->
+
+---
+
 # Three things to remember
 
 - An agent helps explore the product and automate tests. Review its evidence.
@@ -684,7 +730,7 @@ Ask learners to share one result from their evaluation and what they would impro
 - OpenAI · [Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
 - OWASP · [LLM01: Prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 
-**Articles by Konstantin Pavlov**
+**My blog posts**
 
 - [From Apollo to AI agents: A short history of requirements traceability](https://kpavlov.me/blog/requirement-tracing/)
 - [LLM evaluation testing with Promptfoo: A practical guide](https://kpavlov.me/blog/llm-evaluation-testing-with-promptfoo-a-practical-guide/)

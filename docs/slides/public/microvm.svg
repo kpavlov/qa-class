@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" viewBox="0 0 856 325" role="img" aria-labelledby="vm-title vm-description" font-size="17" text-anchor="middle" fill="#163456">
+  <title id="vm-title">Host machine and Docker Sandbox microVM</title>
+  <desc id="vm-description">The agent controls the private VM filesystem and Docker Engine. It can access the mounted project, optional skills and forwarded SSH agent socket. Other host files and the host Docker Engine are outside its direct reach.</desc>
+  <rect x="1" y="1" width="854" height="323" rx="14" fill="#f5f7fa" stroke="#879bb2"/>
+  <text x="24" y="30" text-anchor="start" font-weight="bold">Host machine</text>
+  <rect x="20" y="46" width="340" height="258" rx="12" fill="#dce7f5" stroke="#1352a1" stroke-width="2"/>
+  <text x="190" y="76" font-weight="bold">Sandbox microVM</text>
+  <rect x="40" y="92" width="300" height="75" rx="8" fill="#1352a1"/>
+  <g fill="white">
+    <text x="190" y="122" font-weight="bold">AI agent</text>
+    <text x="190" y="147">Full control inside the VM</text>
+  </g>
+  <path d="M190 167 V189 M112 208 V189 H268 V208" stroke="#1352a1" stroke-width="2" fill="none"/>
+  <g fill="white">
+    <rect x="40" y="208" width="144" height="75" rx="8"/>
+    <rect x="196" y="208" width="144" height="75" rx="8"/>
+  </g>
+  <text x="112" y="239">Private VM</text>
+  <text x="112" y="261">filesystem</text>
+  <text x="268" y="239">Private Docker</text>
+  <text x="268" y="261">Engine</text>
+  <path d="M360 80 H574 M360 145 H574 M360 210 H574" stroke="#1352a1" stroke-width="2"/>
+  <text x="467" y="70">Read/write mount</text>
+  <text x="467" y="135">Optional mount</text>
+  <text x="467" y="200">Socket forwarding</text>
+  <g fill="white" stroke="#879bb2">
+    <rect x="574" y="54" width="260" height="52" rx="8"/>
+    <rect x="574" y="119" width="260" height="52" rx="8"/>
+    <rect x="574" y="184" width="260" height="52" rx="8"/>
+  </g>
+  <text x="704" y="86">Project workspace</text>
+  <text x="704" y="151">Shared skills store</text>
+  <text x="704" y="216">Host SSH agent</text>
+  <rect x="381" y="250" width="453" height="54" rx="8" fill="#e1e6ec"/>
+  <text x="607" y="272" font-weight="bold">No direct access</text>
+  <text x="607" y="293">Other host files and the host Docker Engine</text>
+</svg>
