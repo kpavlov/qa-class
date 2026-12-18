@@ -40,9 +40,19 @@ test-ai:       ## promptfoo evals against triage-service on :3003
 	node --env-file-if-exists=.openai.env "$$(command -v npx)" --yes promptfoo@0.127.0 eval -c tests/ai-evals/promptfooconfig.yaml --no-cache
 
 .PHONY: claude codex opencode
+## https://docs.docker.com/sandboxes-cli/configuration/models
 agent_prompt = $(wordlist 2,$(words $(MAKECMDGOALS)),$(MAKECMDGOALS))
-claude codex opencode:
-	sbx --no-input env run --force --env-arg agent=$@ ./sbxenv.yaml -- $(if $(filter codex,$@),--model gpt-6.1-terra -c model_reasoning_effort=medium,$(if $(filter claude,$@),--model sonnet --effort medium,)) $(if $(agent_prompt),$(if $(filter opencode,$@),--prompt )'$(subst ','"'"',$(agent_prompt))',)
+agent_command = sbx --no-input env run --force --env-arg agent=$@ ./sbxenv.yaml --
+quoted_prompt = $(if $(agent_prompt),'$(subst ','"'"',$(agent_prompt))',)
+
+claude:
+	$(agent_command) --model sonnet --effort medium $(quoted_prompt)
+
+codex:
+	$(agent_command) --model gpt-6.1-terra -c model_reasoning_effort=medium $(quoted_prompt)
+
+opencode:
+	$(agent_command) $(if $(agent_prompt),--prompt $(quoted_prompt),)
 
 # Make treats a quoted prompt as additional goals; consume them after launching the agent.
 ifneq ($(filter claude codex opencode,$(firstword $(MAKECMDGOALS))),)

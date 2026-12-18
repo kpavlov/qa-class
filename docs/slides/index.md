@@ -155,7 +155,28 @@ Docker Sandboxes provides isolated environments for AI coding agents.
 - Share the project workspace so the agent can read and edit tests.
 - Connect host tools via MCP (Model Context Protocol), a standard interface for giving AI agents access to tools.
 
-The testing agent runs inside the sandbox. The application and visible browser run on your computer (the host).
+The agent and its headless browser run inside the sandbox. The application runs on your computer (the host).
+
+
+---
+
+# Sandbox Environment and Kits
+
+`sbxenv.yaml` describes the workspace, tools and resources for a sandbox:
+
+```yaml
+schemaVersion: "1"
+agent: codex
+workspace: .
+kits:
+  - docker.io/sbx/playwright:1.66.0-0
+sandboxOptions:
+  cpus: 4
+  memory: 6g
+```
+
+Environment files: https://docs.docker.com/sandboxes-cli/configuration/environment-files  
+Available kits: https://hub.docker.com/search?type=sbx_kit
 
 ---
 
@@ -171,7 +192,7 @@ Sign in when prompted. Alternative agents: `make claude` or `make opencode`.
 
 ---
 
-# Playwright
+# Playwright: Sandbox Kit
 
 Playwright automates a browser: it clicks, fills forms, reads pages and checks results. [playwright.dev](https://playwright.dev/)
 
@@ -180,48 +201,70 @@ flowchart LR
   Internet@{ shape: cloud, label: "Internet<br/>AI provider" }
   subgraph Sandbox[Docker Sandbox]
     Agent["Claude / Codex CLI"]
+    PW[Playwright] --> Browser["Headless browser"]
+    Agent --> PW
   end
   subgraph SUT["System under test: HelpDesk AI"]
     Web[Web UI] --> Services[Services]
   end
   Agent <--> Internet
-  Agent -->|"MCP gateway"| MCP["Playwright MCP<br/>on host"]
-  Tests["Playwright tests<br/>on host"] --> PW[Playwright]
-  MCP --> PW
-  PW --> Browser["Browser<br/>on host"]
-  Browser --> Web
+  Browser -->|"host.docker.internal:8080"| Web
   classDef external fill:#fff5d6,stroke:#b68a18,color:#0f1419
   classDef tool fill:#f0f3f6,stroke:#768291,color:#0f1419
   classDef app fill:#dce7f5,stroke:#1352a1,color:#0f1419
   classDef agent fill:#eaf1fa,stroke:#1352a1,color:#0f1419
   class Internet external
-  class MCP,Tests,PW,Browser tool
+  class PW,Browser tool
   class Web,Services app
   class Agent agent
   style Sandbox fill:#f5f8fc,stroke:#1352a1,stroke-dasharray: 5 5
   style SUT fill:#f5f8fc,stroke:#1352a1
 ```
 
-- **Exploration:** the agent uses Playwright MCP to control a visible browser.
+- **Exploration:** the agent uses Playwright to inspect the application in a headless browser.
 - **Automation:** Playwright tests run scripted actions and assertions.
 
 <!--
-Trace both paths to the same application. The agent talks to the host MCP server through the sandbox gateway; tests run separately on the host. A browser session and a test run are separate, even though both use Playwright.
+The browser reaches the host application through the sandbox network proxy.
 -->
 
 ---
 
-# Watch the browser
+# Playwright: Host Browser
+
+Run Playwright MCP on the host to let the sandboxed agent control a visible browser.
+
+```mermaid
+flowchart LR
+  Agent["Agent in sandbox"] -->|"MCP gateway"| MCP["Playwright MCP on host"]
+  MCP --> Browser["Visible browser on host"]
+  Browser -->|"localhost:8080"| App["HelpDesk AI on host"]
+```
+
+Enable the commented Playwright MCP server in `sbxenv.yaml`, then apply the environment again:
+
+```yaml
+- name: playwright
+  command: npx
+  args: [-y, '@playwright/mcp@latest']
+```
+
+The host runs the MCP command with your user permissions. Review `sbx env plan` before applying it.
+
+---
+
+# Inspect the application
 
 - The agent runs inside the sandbox.
-- Playwright MCP runs **on your host** through the sandbox gateway and opens a visible browser.
-- The browser connects to the app at `http://localhost:8080`.
+- Playwright runs a headless browser inside the sandbox.
+- Use `http://host.docker.internal:8080` to reach the application on the host.
+- For tests run inside the sandbox, set `APP_URL=http://host.docker.internal:8080`.
 
 In the agent session opened by `make codex`, paste:
 
-> Use Playwright to open http://localhost:8080 and show me the login page.
+> Use Playwright to open http://host.docker.internal:8080 and describe the login page.
 
-Watch the browser on your host. Sign in if the agent asks for assistance.
+Ask the agent for a screenshot if you want to inspect the page.
 
 ---
 
@@ -231,7 +274,7 @@ Paste into the agent session:
 
 > Use Playwright to log in as `customer1@example.com` with password `password123`. Create and inspect a ticket. Try an empty title or another unexpected input. Report what you observed.
 
-Watch the browser and steer the agent when needed.
+Review the agent's observations and steer it when needed.
 
 Compare observations with `specs/requirements.md`. Record steps, expected and actual behavior, and evidence for each finding. Separate confirmed defects from questions.
 

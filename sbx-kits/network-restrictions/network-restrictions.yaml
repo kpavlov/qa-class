@@ -1,0 +1,17 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: Network restrictions
+
+capabilities:
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        deny:
+          - example.com
+          - "*.example.com"
+        allow:
+          # Servers on the host, reached from the sandbox as host.docker.internal:<port>
+          - localhost:4211
+          - localhost:7411 # spec17 MCP
+          - localhost:8080 # HelpDesk web UI

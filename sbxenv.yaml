@@ -1,15 +1,35 @@
+## https://docs.docker.com/sandboxes-cli/configuration/environment-files
+## Initialize the host's default-deny policy before creating sandboxes:
+## sbx policy init deny-all
+## Agent and Playwright kits can still allow their required destinations.
+
 schemaVersion: "1"
 name: qa-class-${{ env.args.agent }}
 agent: ${{ env.args.agent }}
+
 args:
   agent:
     default: codex
     enum: [claude, codex, opencode]
+  cpus:
+    default: "4"
+    pattern: "[1-9][0-9]*"
+
 workspace: .
+
 mcp:
   servers:
-    - name: playwright
-      command: npx
-      args: [-y, '@playwright/mcp@latest']
+    # - name: playwright
+    #   command: npx
+    #   args: [-y, '@playwright/mcp@latest']
     - name: spec17
       url: http://127.0.0.1:7411/mcp
+
+kits:
+  ## https://hub.docker.com/r/sbx/playwright
+  - docker.io/sbx/playwright:1.66.0-0
+  - ./sbx-kits/network-restrictions
+
+sandboxOptions:
+  cpus: ${{ env.args.cpus }}
+  memory: 6g
