@@ -4,7 +4,11 @@ import { bad, buildServer } from '@helpdesk/common';
 import { buildMessages } from './prompt.ts';
 import { parseTriage } from './parse.ts';
 
-const Input = z.object({ title: z.string().trim().min(1).max(200), body: z.string().trim().min(1).max(4000) });
+const Input = z.object({
+  title: z.string().trim().min(1).max(200),
+  body: z.string().trim().min(1).max(4000),
+  model: z.string().trim().min(1).optional(),
+});
 
 export const FALLBACK = {
   category: 'other',
@@ -25,7 +29,7 @@ export function buildApp(client: OpenAI, model = 'gpt-4o-mini') {
     if (!p.success) return bad(reply, p.error.issues);
     try {
       const res = await client.chat.completions.create(
-        { model, messages: buildMessages(p.data), response_format: { type: 'json_object' }, temperature: 0 },
+        { model: p.data.model ?? model, messages: buildMessages(p.data), response_format: { type: 'json_object' }, temperature: 0 },
         { timeout: 5000, maxRetries: 0 },
       );
       const r = parseTriage(res.choices[0]?.message?.content);
